@@ -87,6 +87,57 @@ namespace ServisniEvidence.Services
             }
         }
 
+        public List<Project> GetProjectsForCustomer(Guid customerUuid, User? user)
+        {
+            RequireAdmin(user);
+
+            using (IUnitOfWork unitOfWork = factory.Create())
+            {
+                DaoFactory daos = new DaoFactory(unitOfWork);
+                List<Project> result = new List<Project>();
+                foreach (Project project in daos.CreateProjectDao().GetAll())
+                {
+                    if (project.CustomerUuid == customerUuid)
+                    {
+                        result.Add(project);
+                    }
+                }
+
+                return result;
+            }
+        }
+
+        public Guid AddProject(Guid customerUuid, string name, User? user)
+        {
+            RequireAdmin(user);
+
+            string? cleanedName = Clean(name, 50, "Název projektu");
+            if (cleanedName == null)
+            {
+                throw new ArgumentException("Zadejte název projektu.");
+            }
+
+            using (IUnitOfWork unitOfWork = factory.Create())
+            {
+                DaoFactory daos = new DaoFactory(unitOfWork);
+                if (customerUuid == Guid.Empty || daos.CreateCustomerDao().GetById(customerUuid) == null)
+                {
+                    throw new InvalidOperationException("Zákazník nebyl nalezen.");
+                }
+
+                Project project = new Project();
+                project.Uuid = Guid.NewGuid();
+                project.CustomerUuid = customerUuid;
+                project.Name = cleanedName;
+                project.Place = null;
+                project.StartDate = DateTime.Today;
+                project.EndDate = null;
+
+                daos.CreateProjectDao().Insert(project);
+                return project.Uuid;
+            }
+        }
+
         private static string? Clean(string? value, int maxLength, string fieldName)
         {
             if (value == null)

@@ -13,7 +13,6 @@ namespace ServisniEvidence.Windows
         private readonly DevicesService devicesService = new DevicesService(GlobalConnection.Factory);
 
         public Guid CreatedId { get; private set; }
-        public string ResultMessage { get; private set; } = "";
 
         public NewRepairWindow()
         {
@@ -136,7 +135,6 @@ namespace ServisniEvidence.Windows
                 repair.InDate = inDate.Value;
 
                 CreatedId = repairsService.ReceiveRepair(repair);
-                ResultMessage = "Oprava přijata.";
                 DialogResult = true;
             }
             catch (Exception exception)

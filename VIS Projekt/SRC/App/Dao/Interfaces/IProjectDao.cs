@@ -6,5 +6,6 @@ namespace ServisniEvidence.Dao.Interfaces
     {
         List<Project> GetAll();
         Project? GetById(Guid uuid);
+        void Insert(Project project);
     }
 }

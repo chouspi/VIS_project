@@ -23,6 +23,19 @@
 
                 <TextBlock Text="Město" Style="{StaticResource Label}" Margin="0,12,0,4" />
                 <TextBox x:Name="TownBox" MaxLength="50" />
+
+                <StackPanel x:Name="ProjectsPanel" Margin="0,16,0,0" Visibility="Collapsed">
+                    <TextBlock Text="Projekty" Style="{StaticResource Label}" />
+                    <TextBlock x:Name="ProjectsText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ProjectNameBox" Grid.Column="0" MaxLength="50" Margin="0,0,8,0" />
+                        <Button Grid.Column="1" Content="Přidat projekt" Click="AddProject_Click" />
+                    </Grid>
+                </StackPanel>
             </StackPanel>
         </Border>
 

@@ -26,12 +26,11 @@ namespace ServisniEvidence.Views
 
         public void LoadRepairs()
         {
-            LoadRepairs(null, null);
+            LoadRepairs(null);
         }
 
-        private void LoadRepairs(Guid? selectedId, string? message)
+        private void LoadRepairs(Guid? selectedId)
         {
-            SetFeedback("");
             loadFailed = false;
 
             try
@@ -48,7 +47,7 @@ namespace ServisniEvidence.Views
             {
                 rows = new List<RepairRow>();
                 loadFailed = true;
-                SetFeedback((message + " " + exception.Message).Trim());
+                ShowError("Přehled oprav", exception.Message);
             }
 
             view = new ListCollectionView(rows);
@@ -56,11 +55,6 @@ namespace ServisniEvidence.Views
             RepairsGrid.ItemsSource = view;
             AddButton.IsEnabled = !loadFailed;
             UpdateEmptyState();
-
-            if (!loadFailed)
-            {
-                SetFeedback(message);
-            }
 
             if (selectedId.HasValue)
             {
@@ -132,7 +126,7 @@ namespace ServisniEvidence.Views
 
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
-            LoadRepairs(GetSelectedRepairId(), "Přehled obnoven.");
+            LoadRepairs(GetSelectedRepairId());
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
@@ -145,7 +139,7 @@ namespace ServisniEvidence.Views
                 {
                     SearchBox.Clear();
                     StatusFilter.SelectedIndex = 0;
-                    LoadRepairs(dialog.CreatedId, dialog.ResultMessage);
+                    LoadRepairs(dialog.CreatedId);
                 }
             }
             catch (Exception exception)
@@ -177,7 +171,8 @@ namespace ServisniEvidence.Views
                 RepairDetails? details = repairsService.GetDetailById(row.Uuid);
                 if (details == null)
                 {
-                    LoadRepairs(null, "Oprava už v přehledu není.");
+                    LoadRepairs(null);
+                    ShowError("Detail opravy", "Oprava už v přehledu není.");
                     return;
                 }
 
@@ -185,7 +180,7 @@ namespace ServisniEvidence.Views
                 dialog.Owner = Window.GetWindow(this);
                 if (dialog.ShowDialog() == true)
                 {
-                    LoadRepairs(row.Uuid, dialog.ResultMessage);
+                    LoadRepairs(row.Uuid);
                 }
             }
             catch (Exception exception)
@@ -249,20 +244,6 @@ namespace ServisniEvidence.Views
             {
                 EmptyHeading.Text = "Žádná oprava neodpovídá hledání";
                 EmptyDescription.Text = "Upravte hledaný text nebo filtr stavu.";
-            }
-        }
-
-        private void SetFeedback(string? message)
-        {
-            if (string.IsNullOrWhiteSpace(message))
-            {
-                Feedback.Text = "";
-                Feedback.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                Feedback.Text = message;
-                Feedback.Visibility = Visibility.Visible;
             }
         }
 

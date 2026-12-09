@@ -19,7 +19,7 @@ namespace ServisniEvidence.Views
             InitializeComponent();
         }
 
-        public void LoadCustomers(Guid? selectedId = null, string message = "")
+        public void LoadCustomers(Guid? selectedId = null)
         {
             bool allowed = CustomersService.CanManageCustomers(App.CurrentUser);
             AddButton.IsEnabled = allowed;
@@ -62,15 +62,13 @@ namespace ServisniEvidence.Views
                 {
                     EmptyText.Visibility = Visibility.Collapsed;
                 }
-
-                SetFeedback(message);
             }
             catch (Exception exception)
             {
                 CustomersGrid.ItemsSource = null;
                 EmptyText.Text = "Zákazníky se nepodařilo načíst.";
                 EmptyText.Visibility = Visibility.Visible;
-                SetFeedback((message + " " + exception.Message).Trim());
+                ShowError("Zákazníci", exception.Message);
             }
 
             UpdateEditButton();
@@ -108,7 +106,7 @@ namespace ServisniEvidence.Views
                 return;
             }
 
-            LoadCustomers(GetSelectedCustomerId(), "Seznam obnoven.");
+            LoadCustomers(GetSelectedCustomerId());
         }
 
         private void CustomersGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -140,13 +138,7 @@ namespace ServisniEvidence.Views
                 dialog.Owner = Window.GetWindow(this);
                 if (dialog.ShowDialog() == true)
                 {
-                    string message = "Zákazník přidán.";
-                    if (customer != null)
-                    {
-                        message = "Zákazník upraven.";
-                    }
-
-                    LoadCustomers(dialog.SavedId, message);
+                    LoadCustomers(dialog.SavedId);
 
                     EventHandler? handler = CustomerSaved;
                     if (handler != null)
@@ -157,7 +149,7 @@ namespace ServisniEvidence.Views
             }
             catch (Exception exception)
             {
-                SetFeedback(exception.Message);
+                ShowError("Zákazník", exception.Message);
             }
         }
 
@@ -172,18 +164,9 @@ namespace ServisniEvidence.Views
             return selected.Uuid;
         }
 
-        private void SetFeedback(string? message)
+        private void ShowError(string caption, string message)
         {
-            if (string.IsNullOrWhiteSpace(message))
-            {
-                Feedback.Text = "";
-                Feedback.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                Feedback.Text = message;
-                Feedback.Visibility = Visibility.Visible;
-            }
+            MessageBox.Show(Window.GetWindow(this), message, caption, MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

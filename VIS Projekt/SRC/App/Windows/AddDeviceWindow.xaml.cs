@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using ServisniEvidence.Connections;
 using ServisniEvidence.Models;
 using ServisniEvidence.Presentation;
@@ -9,6 +10,7 @@ namespace ServisniEvidence.Windows
     public partial class AddDeviceWindow : Window
     {
         private readonly DevicesService devicesService = new DevicesService(GlobalConnection.Factory);
+        private readonly CustomersService customersService = new CustomersService(GlobalConnection.Factory);
 
         public Guid CreatedId { get; private set; }
 
@@ -28,9 +30,30 @@ namespace ServisniEvidence.Windows
         {
             List<DeviceType> types = devicesService.GetActiveDeviceTypes(App.CurrentUser);
             List<Project> projects = devicesService.GetProjects(App.CurrentUser);
+            List<Customer> customers = customersService.GetCustomers(App.CurrentUser);
+
+            Dictionary<Guid, string> customerNames = new Dictionary<Guid, string>();
+            foreach (Customer customer in customers)
+            {
+                customerNames[customer.Uuid] = customer.Name;
+            }
 
             TypeSelect.ItemsSource = types;
-            ProjectSelect.ItemsSource = projects;
+            ProjectSelect.Items.Clear();
+            foreach (Project project in projects)
+            {
+                string label = project.Name;
+                string? customerName;
+                if (customerNames.TryGetValue(project.CustomerUuid, out customerName) && !string.IsNullOrWhiteSpace(customerName))
+                {
+                    label = project.Name + " [" + customerName + "]";
+                }
+
+                ComboBoxItem item = new ComboBoxItem();
+                item.Content = label;
+                item.Tag = project.Uuid;
+                ProjectSelect.Items.Add(item);
+            }
 
             if (types.Count == 1)
             {
@@ -76,10 +99,10 @@ namespace ServisniEvidence.Windows
             }
 
             Guid projectUuid = Guid.Empty;
-            Guid? selectedProject = ProjectSelect.SelectedValue as Guid?;
-            if (selectedProject.HasValue)
+            ComboBoxItem? projectItem = ProjectSelect.SelectedItem as ComboBoxItem;
+            if (projectItem != null && projectItem.Tag is Guid)
             {
-                projectUuid = selectedProject.Value;
+                projectUuid = (Guid)projectItem.Tag;
             }
 
             try

@@ -31,6 +31,8 @@ namespace ServisniEvidence.Windows
                 PhoneBox.Text = DisplayText(customer.Phone);
                 StreetBox.Text = DisplayText(customer.Street);
                 TownBox.Text = DisplayText(customer.Town);
+                ProjectsPanel.Visibility = Visibility.Visible;
+                LoadProjects();
             }
         }
 
@@ -47,6 +49,57 @@ namespace ServisniEvidence.Windows
             }
 
             return value;
+        }
+
+        private void LoadProjects()
+        {
+            if (original == null)
+            {
+                return;
+            }
+
+            try
+            {
+                List<Project> projects = customersService.GetProjectsForCustomer(original.Uuid, App.CurrentUser);
+                if (projects.Count == 0)
+                {
+                    ProjectsText.Text = "Žádné projekty.";
+                    return;
+                }
+
+                List<string> names = new List<string>();
+                foreach (Project project in projects)
+                {
+                    names.Add(project.Name);
+                }
+
+                ProjectsText.Text = string.Join(", ", names);
+            }
+            catch (Exception exception)
+            {
+                ShowError(exception.Message);
+            }
+        }
+
+        private void AddProject_Click(object sender, RoutedEventArgs e)
+        {
+            if (original == null)
+            {
+                return;
+            }
+
+            ErrorText.Visibility = Visibility.Collapsed;
+
+            try
+            {
+                customersService.AddProject(original.Uuid, ProjectNameBox.Text, App.CurrentUser);
+                ProjectNameBox.Clear();
+                LoadProjects();
+            }
+            catch (Exception exception)
+            {
+                ShowError(exception.Message);
+            }
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)

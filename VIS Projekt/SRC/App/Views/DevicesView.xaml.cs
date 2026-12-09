@@ -18,7 +18,7 @@ namespace ServisniEvidence.Views
             InitializeComponent();
         }
 
-        public void LoadDevices(string message = "", Guid? selectedId = null)
+        public void LoadDevices(Guid? selectedId = null)
         {
             AddButton.IsEnabled = DevicesService.CanAddDevice(App.CurrentUser);
 
@@ -50,15 +50,13 @@ namespace ServisniEvidence.Views
                 {
                     EmptyText.Visibility = Visibility.Collapsed;
                 }
-
-                SetFeedback(message);
             }
             catch (Exception exception)
             {
                 DevicesGrid.ItemsSource = null;
                 EmptyText.Text = "Zařízení se nepodařilo načíst.";
                 EmptyText.Visibility = Visibility.Visible;
-                SetFeedback((message + " " + exception.Message).Trim());
+                ShowError("Zařízení", exception.Message);
             }
 
             UpdateDeleteButton();
@@ -98,12 +96,12 @@ namespace ServisniEvidence.Views
                 dialog.Owner = Window.GetWindow(this);
                 if (dialog.ShowDialog() == true)
                 {
-                    LoadDevices("Zařízení přidáno.", dialog.CreatedId);
+                    LoadDevices(dialog.CreatedId);
                 }
             }
             catch (Exception exception)
             {
-                SetFeedback(exception.Message);
+                ShowError("Přidat zařízení", exception.Message);
             }
         }
 
@@ -130,7 +128,7 @@ namespace ServisniEvidence.Views
             try
             {
                 devicesService.DeleteDeviceWithRepairs(device.Device.Uuid, user);
-                LoadDevices("Zařízení " + device.Device.SerialNumber + " bylo odstraněno.");
+                LoadDevices();
 
                 EventHandler? handler = DeviceDeleted;
                 if (handler != null)
@@ -140,22 +138,13 @@ namespace ServisniEvidence.Views
             }
             catch (Exception exception)
             {
-                SetFeedback(exception.Message);
+                ShowError("Odstranit zařízení", exception.Message);
             }
         }
 
-        private void SetFeedback(string? message)
+        private void ShowError(string caption, string message)
         {
-            if (string.IsNullOrWhiteSpace(message))
-            {
-                Feedback.Text = "";
-                Feedback.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                Feedback.Text = message;
-                Feedback.Visibility = Visibility.Visible;
-            }
+            MessageBox.Show(Window.GetWindow(this), message, caption, MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

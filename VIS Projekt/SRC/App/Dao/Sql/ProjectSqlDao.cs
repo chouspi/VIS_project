@@ -57,6 +57,25 @@ namespace ServisniEvidence.Dao.Sql
             return null;
         }
 
+        public void Insert(Project project)
+        {
+            const string sql =
+                "INSERT INTO dbo.Projects (uuid, customerUuid, name, place, startDate, endDate) " +
+                "VALUES (@uuid, @customerUuid, @name, @place, @startDate, @endDate)";
+
+            unitOfWork.Open();
+            using (SqlCommand command = new SqlCommand(sql, unitOfWork.Connection, unitOfWork.Transaction))
+            {
+                command.Parameters.Add("@uuid", SqlDbType.UniqueIdentifier).Value = project.Uuid;
+                command.Parameters.Add("@customerUuid", SqlDbType.UniqueIdentifier).Value = project.CustomerUuid;
+                command.Parameters.Add("@name", SqlDbType.NVarChar, 50).Value = project.Name;
+                command.Parameters.Add("@place", SqlDbType.NVarChar, 100).Value = (object?)project.Place ?? DBNull.Value;
+                command.Parameters.Add("@startDate", SqlDbType.Date).Value = project.StartDate.Date;
+                command.Parameters.Add("@endDate", SqlDbType.Date).Value = project.EndDate.HasValue ? project.EndDate.Value.Date : DBNull.Value;
+                command.ExecuteNonQuery();
+            }
+        }
+
         private static Project ReadProject(SqlDataReader reader)
         {
             Project project = new Project();

@@ -33,10 +33,23 @@ namespace ServisniEvidence.Dao.Json
             return null;
         }
 
+        public void Insert(Project project)
+        {
+            List<Project> projects = Load();
+            projects.Add(project);
+            Store(projects);
+        }
+
         private List<Project> Load()
         {
             JsonArray array = unitOfWork.GetArray("projects");
             return array.Deserialize<List<Project>>(JsonUnitOfWork.ReadOptions) ?? new List<Project>();
+        }
+
+        private void Store(List<Project> projects)
+        {
+            unitOfWork.Document["projects"] = JsonSerializer.SerializeToNode(projects, JsonUnitOfWork.WriteOptions);
+            unitOfWork.Save();
         }
     }
 }

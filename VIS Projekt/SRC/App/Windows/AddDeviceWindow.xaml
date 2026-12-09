@@ -13,7 +13,7 @@
                 <ComboBox x:Name="TypeSelect" DisplayMemberPath="Name" SelectedValuePath="Id" />
 
                 <TextBlock Text="Projekt" Style="{StaticResource Label}" Margin="0,12,0,4" />
-                <ComboBox x:Name="ProjectSelect" DisplayMemberPath="Name" SelectedValuePath="Uuid" />
+                <ComboBox x:Name="ProjectSelect" />
 
                 <TextBlock Text="Sériové číslo" Style="{StaticResource Label}" Margin="0,12,0,4" />
                 <TextBox x:Name="SerialBox" MaxLength="50" />

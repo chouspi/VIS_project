@@ -12,8 +12,6 @@ namespace ServisniEvidence.Windows
         private readonly RepairDetails details;
         private readonly RepairsService repairsService = new RepairsService(GlobalConnection.Factory);
 
-        public string ResultMessage { get; private set; } = "";
-
         public RepairDetailWindow(RepairDetails details)
         {
             InitializeComponent();
@@ -148,15 +146,6 @@ namespace ServisniEvidence.Windows
                 }
 
                 repairsService.ChangeStatus(details.Repair.Uuid, details.Repair.IsClosed, close, outDate, App.CurrentUser);
-                if (close)
-                {
-                    ResultMessage = "Oprava uzavřena.";
-                }
-                else
-                {
-                    ResultMessage = "Oprava znovu otevřena.";
-                }
-
                 DialogResult = true;
             }
             catch (Exception exception)
