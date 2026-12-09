@@ -23,7 +23,7 @@ namespace ServisniEvidence.Presentation
         {
             if (string.IsNullOrWhiteSpace(value))
             {
-                return "—";
+                return "-";
             }
 
             return value;

@@ -20,11 +20,11 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="Zákazník" Style="{StaticResource Label}" />
-                        <TextBlock x:Name="CustomerText" Text="—" TextWrapping="Wrap" />
+                        <TextBlock x:Name="CustomerText" Text="-" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
                         <TextBlock Text="Projekt" Style="{StaticResource Label}" />
-                        <TextBlock x:Name="ProjectText" Text="—" TextWrapping="Wrap" />
+                        <TextBlock x:Name="ProjectText" Text="-" TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
 

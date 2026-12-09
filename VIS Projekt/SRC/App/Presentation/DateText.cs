@@ -8,7 +8,7 @@ namespace ServisniEvidence.Presentation
         {
             if (!value.HasValue)
             {
-                return "—";
+                return "-";
             }
 
             return value.Value.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);

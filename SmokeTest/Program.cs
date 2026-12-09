@@ -316,7 +316,7 @@ namespace SmokeTest
                 RepairDetails? detail = repairsService.GetDetailById(OpenRepairUuid);
                 Assert(detail != null, "Detail nebyl nalezen.");
                 Assert(detail!.Repair.WorkOrder == "OPR-26-001", "Nesedi cislo zakazky.");
-                Assert(detail.CustomerName == "Novák s.r.o.", "Nesedi zakaznik: " + detail.CustomerName);
+                Assert(detail.CustomerName == "Třinecké železárny, a.s.", "Nesedi zakaznik: " + detail.CustomerName);
                 Assert(detail.DeviceSerialNumber == "SM-24018", "Nesedi SN: " + detail.DeviceSerialNumber);
             });
 

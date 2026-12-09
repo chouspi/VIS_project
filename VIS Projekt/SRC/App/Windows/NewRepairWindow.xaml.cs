@@ -85,8 +85,8 @@ namespace ServisniEvidence.Windows
             DeviceOverview? device = GetSelectedDevice();
             if (device == null)
             {
-                CustomerText.Text = "—";
-                ProjectText.Text = "—";
+                CustomerText.Text = "-";
+                ProjectText.Text = "-";
                 return;
             }
 
@@ -96,7 +96,7 @@ namespace ServisniEvidence.Windows
             }
             else
             {
-                CustomerText.Text = "—";
+                CustomerText.Text = "-";
             }
 
             if (device.Project != null && !string.IsNullOrWhiteSpace(device.Project.Name))
@@ -105,7 +105,7 @@ namespace ServisniEvidence.Windows
             }
             else
             {
-                ProjectText.Text = "—";
+                ProjectText.Text = "-";
             }
         }
 

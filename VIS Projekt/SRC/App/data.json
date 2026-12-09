@@ -20,28 +20,28 @@
   "customers": [
     {
       "uuid": "10000000-0000-0000-0000-000000000001",
-      "name": "Novák s.r.o.",
-      "email": "novak@novak-servis.cz",
-      "phone": "+420 602 111 222",
-      "street": "Dlouhá 12",
-      "town": "Praha",
+      "name": "Třinecké železárny, a.s.",
+      "email": "servis@trz.cz",
+      "phone": "+420 558 531 111",
+      "street": "Průmyslová 1000",
+      "town": "Třinec",
       "updatedAt": "2026-10-08T00:00:00"
     },
     {
       "uuid": "10000000-0000-0000-0000-000000000002",
-      "name": "Svoboda servis s.r.o.",
-      "email": "info@svoboda-servis.cz",
-      "phone": "+420 603 222 333",
-      "street": "Krátká 5",
-      "town": "Brno",
+      "name": "MORAVIA STEEL a.s.",
+      "email": "udrzba@moravia-steel.cz",
+      "phone": "+420 558 532 222",
+      "street": "Průmyslová 1000",
+      "town": "Třinec",
       "updatedAt": "2026-10-08T00:00:00"
     },
     {
       "uuid": "10000000-0000-0000-0000-000000000003",
-      "name": "Kovář automatizace a.s.",
-      "email": "servis@kovar-auto.cz",
-      "phone": "+420 604 333 444",
-      "street": "Nádražní 48",
+      "name": "Primetals Technologies",
+      "email": "service@primetals.com",
+      "phone": "+420 596 112 333",
+      "street": "Vítkovická 3083/1",
       "town": "Ostrava",
       "updatedAt": "2026-10-08T00:00:00"
     }
@@ -50,25 +50,73 @@
     {
       "uuid": "20000000-0000-0000-0000-000000000001",
       "customerUuid": "10000000-0000-0000-0000-000000000001",
-      "name": "Linka Praha",
-      "place": "Praha - Hostivař",
+      "name": "CC1",
+      "place": "Třinec - Ocelárna 1",
       "startDate": "2025-01-01T00:00:00",
       "endDate": null
     },
     {
       "uuid": "20000000-0000-0000-0000-000000000002",
-      "customerUuid": "10000000-0000-0000-0000-000000000002",
-      "name": "Provoz Brno",
-      "place": "Brno - Slatina",
-      "startDate": "2025-02-15T00:00:00",
+      "customerUuid": "10000000-0000-0000-0000-000000000001",
+      "name": "CC2",
+      "place": "Třinec - Ocelárna 1",
+      "startDate": "2025-02-01T00:00:00",
       "endDate": null
     },
     {
       "uuid": "20000000-0000-0000-0000-000000000003",
+      "customerUuid": "10000000-0000-0000-0000-000000000001",
+      "name": "CC3",
+      "place": "Třinec - Ocelárna 2",
+      "startDate": "2025-03-01T00:00:00",
+      "endDate": null
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000004",
+      "customerUuid": "10000000-0000-0000-0000-000000000001",
+      "name": "CC4",
+      "place": "Třinec - Ocelárna 2",
+      "startDate": "2025-04-01T00:00:00",
+      "endDate": "2026-12-31T00:00:00"
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000005",
+      "customerUuid": "10000000-0000-0000-0000-000000000002",
+      "name": "CC1",
+      "place": "Třinec - Válcovna",
+      "startDate": "2025-02-15T00:00:00",
+      "endDate": null
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000006",
+      "customerUuid": "10000000-0000-0000-0000-000000000002",
+      "name": "CC2",
+      "place": "Třinec - Válcovna",
+      "startDate": "2025-03-10T00:00:00",
+      "endDate": null
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000007",
+      "customerUuid": "10000000-0000-0000-0000-000000000002",
+      "name": "CC3",
+      "place": "Třinec - Úpravna",
+      "startDate": "2025-05-01T00:00:00",
+      "endDate": null
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000008",
       "customerUuid": "10000000-0000-0000-0000-000000000003",
-      "name": "Hala Ostrava",
+      "name": "CC1",
       "place": "Ostrava - Vítkovice",
       "startDate": "2025-03-01T00:00:00",
+      "endDate": null
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000009",
+      "customerUuid": "10000000-0000-0000-0000-000000000003",
+      "name": "CC2",
+      "place": "Ostrava - Vítkovice",
+      "startDate": "2025-04-15T00:00:00",
       "endDate": "2026-12-31T00:00:00"
     }
   ],
@@ -110,7 +158,7 @@
     {
       "uuid": "30000000-0000-0000-0000-000000000002",
       "deviceTypeId": 2,
-      "projectUuid": "20000000-0000-0000-0000-000000000001",
+      "projectUuid": "20000000-0000-0000-0000-000000000002",
       "serialNumber": "SP-24107",
       "installedAt": "2025-02-10T00:00:00",
       "updatedAt": "2026-10-08T00:00:00"
@@ -118,7 +166,7 @@
     {
       "uuid": "30000000-0000-0000-0000-000000000003",
       "deviceTypeId": 1,
-      "projectUuid": "20000000-0000-0000-0000-000000000002",
+      "projectUuid": "20000000-0000-0000-0000-000000000005",
       "serialNumber": "SM-25032",
       "installedAt": "2025-03-05T00:00:00",
       "updatedAt": "2026-10-08T00:00:00"
@@ -126,7 +174,7 @@
     {
       "uuid": "30000000-0000-0000-0000-000000000004",
       "deviceTypeId": 2,
-      "projectUuid": "20000000-0000-0000-0000-000000000002",
+      "projectUuid": "20000000-0000-0000-0000-000000000006",
       "serialNumber": "SP-25089",
       "installedAt": "2025-04-12T00:00:00",
       "updatedAt": "2026-10-08T00:00:00"
@@ -134,7 +182,7 @@
     {
       "uuid": "30000000-0000-0000-0000-000000000005",
       "deviceTypeId": 3,
-      "projectUuid": "20000000-0000-0000-0000-000000000003",
+      "projectUuid": "20000000-0000-0000-0000-000000000008",
       "serialNumber": "FM-24005",
       "installedAt": "2025-03-20T00:00:00",
       "updatedAt": "2026-10-08T00:00:00"
