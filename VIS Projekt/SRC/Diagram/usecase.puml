@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam monochrome true
+
+actor Technik
+actor Administrátor as Admin
+Admin -|> Technik
+
+rectangle "Servisní evidence" {
+  usecase "Přihlášení" as UC1
+  usecase "Přehled oprav" as UC2
+  usecase "Založení opravy" as UC3
+  usecase "Zápis práce k opravě" as UC4
+  usecase "Uzavření opravy" as UC5
+  usecase "Znovuotevření opravy" as UC6
+  usecase "Správa zákazníků" as UC7
+  usecase "Správa zařízení" as UC8
+}
+
+Technik --> UC1
+Technik --> UC2
+Technik --> UC3
+Technik --> UC4
+Technik --> UC5
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+@enduml

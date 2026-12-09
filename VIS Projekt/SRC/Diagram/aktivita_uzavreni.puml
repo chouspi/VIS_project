@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+start
+:Uživatel otevře detail opravy;
+if (Je oprava otevřená?) then (ano)
+  repeat
+    :Zadá datum výdeje;
+  repeat while (Je datum výdeje dřív než datum příjmu?) is (ano) not (ne)
+  :Systém opravu uzavře;
+else (ne)
+  if (Je uživatel administrátor?) then (ano)
+    :Potvrdí znovuotevření;
+    :Systém smaže datum výdeje a opravu otevře;
+  else (ne)
+    :Opravu nejde změnit;
+  endif
+endif
+stop
+@enduml

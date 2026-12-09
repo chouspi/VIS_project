@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx}
+
+\title{Analýza}
+\author{Servisní evidence}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Vize}
+\subsection{Problém}
+Servisní firma opravuje zařízení, která má nainstalovaná u zákazníků. Opravy si zatím píše do Excelu a je těžké dohledat, co se s kterým zařízením dělalo a jestli je oprava hotová.
+
+\subsection{Cíl}
+Mít jednu aplikaci, kde budou zákazníci, jejich projekty, zařízení a opravy pohromadě.
+
+\subsection{Uživatelé}
+\begin{itemize}
+  \item technik - zakládá opravy, zapisuje k nim provedené práce a uzavírá je
+  \item administrátor - umí to samé, navíc spravuje zákazníky a zařízení a může znovu otevřít uzavřenou opravu
+\end{itemize}
+
+\subsection{Co má aplikace umět}
+\begin{itemize}
+  \item přihlášení jménem a heslem
+  \item přehled oprav, hledání a filtr podle stavu
+  \item založení opravy k zařízení
+  \item k opravě jde zapsat provedené práce
+  \item uzavření opravy a zadání data výdeje
+  \item přidávání a úprava zákazníků a zařízení
+\end{itemize}
+
+\subsection{Omezení}
+\begin{itemize}
+  \item desktopová aplikace pro Windows
+  \item data budou v SQL Serveru, případně v JSON souboru
+\end{itemize}
+
+\newpage
+\section{Funkční specifikace}
+\subsection{Aktéři}
+\begin{itemize}
+  \item Technik - zakládá opravy, zapisuje k nim práce a uzavírá je.
+  \item Administrátor - může všechno, co technik, a navíc spravuje zákazníky a zařízení. Jako jediný může znovu otevřít uzavřenou opravu.
+\end{itemize}
+
+\subsection{Diagram případů užití}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{../Diagram/usecase.png}
+\end{center}
+
+\subsection{Popis případů užití}
+
+\subsubsection{Přihlášení}
+Aktér: technik, administrátor
+
+\begin{enumerate}
+  \item Uživatel zadá jméno a heslo.
+  \item Systém údaje ověří a otevře přehled oprav.
+\end{enumerate}
+Když jméno nebo heslo nesouhlasí, systém vypíše chybu a uživatel to může zkusit znovu.
+
+\subsubsection{Přehled oprav}
+Aktér: technik, administrátor
+
+Předpoklad: uživatel je přihlášený.
+\begin{enumerate}
+  \item Systém zobrazí seznam oprav.
+  \item Uživatel může hledat podle zakázky, zařízení nebo zákazníka.
+  \item Uživatel může filtrovat opravy podle stavu (otevřené, uzavřené).
+  \item Dvojklikem na řádek se otevře detail opravy.
+\end{enumerate}
+
+\subsubsection{Založení opravy}
+Aktér: technik, administrátor
+
+Předpoklad: v systému je zařízení, které patří k projektu.
+\begin{enumerate}
+  \item Uživatel zvolí, že chce založit opravu.
+  \item Vybere zařízení, vyplní číslo zakázky, popis závady a datum příjmu.
+  \item Systém zkontroluje údaje a opravu uloží jako otevřenou.
+\end{enumerate}
+Pokud něco chybí nebo číslo zakázky už existuje, systém opravu neuloží a vypíše chybu.
+
+\subsubsection{Zápis práce k opravě}
+Aktér: technik, administrátor
+
+Předpoklad: oprava je otevřená.
+\begin{enumerate}
+  \item Uživatel otevře detail opravy.
+  \item Vyplní popis práce, počet hodin, cenu a datum.
+  \item Systém práci uloží k opravě.
+\end{enumerate}
+
+\subsubsection{Uzavření opravy}
+Aktér: technik, administrátor
+
+Předpoklad: oprava je otevřená.
+\begin{enumerate}
+  \item Uživatel otevře detail opravy a zadá datum výdeje.
+  \item Systém zkontroluje, že datum výdeje není dřív než datum příjmu.
+  \item Oprava se uloží jako uzavřená.
+\end{enumerate}
+
+\subsubsection{Znovuotevření opravy}
+Aktér: administrátor
+
+Předpoklad: oprava je uzavřená.
+\begin{enumerate}
+  \item Administrátor v detailu opravy zvolí, že ji chce znovu otevřít.
+  \item Systém se zeptá na potvrzení.
+  \item Po potvrzení se smaže datum výdeje a oprava je opět otevřená.
+\end{enumerate}
+
+\subsubsection{Správa zákazníků}
+Aktér: administrátor
+\begin{enumerate}
+  \item Administrátor otevře záložku se zákazníky.
+  \item Přidá nového zákazníka nebo upraví existujícího (jméno, e-mail, telefon, adresa).
+  \item Systém zkontroluje, že je vyplněné jméno a e-mail má správný tvar, a změnu uloží.
+\end{enumerate}
+Když zákazníka mezitím upravil někdo jiný, systém změnu neuloží a upozorní, že je potřeba seznam obnovit.
+
+\subsubsection{Správa zařízení}
+Aktér: administrátor
+\begin{enumerate}
+  \item Administrátor otevře záložku se zařízeními.
+  \item Může přidat zařízení (typ, projekt, sériové číslo, datum instalace).
+  \item Může zařízení smazat. Systém se nejdřív zeptá na potvrzení, protože se smažou i jeho opravy.
+\end{enumerate}
+Dvě zařízení stejného typu nemůžou mít stejné sériové číslo.
+
+\subsection{Diagramy aktivit}
+
+\subsubsection{Přihlášení}
+\begin{center}
+\includegraphics[width=0.45\textwidth]{../Diagram/aktivita_prihlaseni.png}
+\end{center}
+
+\subsubsection{Založení opravy}
+\begin{center}
+\includegraphics[width=0.55\textwidth]{../Diagram/aktivita_zalozeni.png}
+\end{center}
+
+\subsubsection{Uzavření a znovuotevření opravy}
+\begin{center}
+\includegraphics[width=\textwidth]{../Diagram/aktivita_uzavreni.png}
+\end{center}
+
+\newpage
+\section{Technická specifikace}
+
+\subsection{Model domény}
+\begin{center}
+\includegraphics[width=0.4\textwidth]{../Diagram/domena.png}
+\end{center}
+
+Při návrhu jsme vyšli ze staré verze aplikace. Zákazník má projekty, ve kterých se instalují zařízení. Každé zařízení má svůj typ. U zařízení se evidují opravy a k opravě se dají zapisovat provedené práce. Třída Uživatel nemá vazbu na ostatní třídy. Slouží k přihlášení a podle ní se pozná, co smí uživatel dělat.
+
+Oproti staré verzi jsme vynechali číselník zemí. U opravy už neukládáme zákazníka ani projekt, dají se dohledat přes zařízení. Teď se u opravy zapisuje i provedená práce, ve staré verzi měla tabulka prací jen ID a datum vytvoření.
+
+Jde o první verzi modelu.
+
+\subsection{Podklady pro rozhodnutí}
+\begin{itemize}
+  \item Aplikaci budou používat lidé ve firmě na počítačích s Windows, takže stačí desktopová aplikace.
+  \item Počítáme s tím, že aplikaci bude používat jen pár lidí, takže nepotřebujeme řešit velký počet připojení najednou.
+  \item Data mají být v databázi SQL Server.
+  \item Pro ukázku a testování chceme aplikaci používat i bez databáze. Data pak budou v jednom souboru JSON.
+  \item Některé akce smí udělat jen administrátor, proto aplikace potřebuje znát roli přihlášeného uživatele.
+  \item Stará verze je napsaná v C\# s rozhraním ve WPF a na její rozdělení do vrstev navazujeme.
+\end{itemize}
+
+\subsection{Zvolené technologie}
+\begin{itemize}
+  \item C\# a .NET 9, uživatelské rozhraní ve WPF.
+  \item K SQL Serveru se připojujeme přes knihovnu Microsoft.Data.SqlClient. SQL dotazy píšeme sami, bez ORM.
+  \item Pro práci se souborem JSON používáme knihovnu System.Text.Json, která je přímo součástí .NET.
+  \item V souboru .env je typ úložiště, připojovací řetězec k databázi a cesta k souboru JSON.
+  \item Aplikaci vyvíjíme ve Visual Studiu a kód verzujeme v Gitu.
+  \item Diagramy kreslíme v PlantUML a na dbdiagram.io. Dokumentaci píšeme v \LaTeX u.
+\end{itemize}
+
+\subsection{Postupy}
+\begin{itemize}
+  \item Aplikace je rozdělená do vrstev: okna, služby, DAO a připojení k úložišti. Okna pracují s daty jen přes služby.
+  \item Logika oken je v code-behind. Pro zobrazení dat v tabulkách používáme pomocné třídy, třeba RepairRow.
+  \item Služby kontrolují vstupy i oprávnění a rozhodují, co poběží v transakci.
+  \item K datům se přistupuje přes rozhraní DAO, každé má dvě implementace, pro SQL a pro JSON. Služba podle typu úložiště vytvoří správné DAO.
+  \item Připojení k úložišti spravuje Unit of Work. Když operace mění víc tabulek najednou (třeba smazání zařízení i s opravami a jejich pracemi), proběhne v jedné transakci. Když se transakce nepotvrdí, změny se zahodí.
+  \item U JSON se v transakci zapisuje až po potvrzení. Data se uloží do dočasného souboru, který pak nahradí původní. Přístup k souboru z více míst najednou hlídá mutex.
+  \item Výchozí úložiště je nastavené v .env a podle zvoleného úložiště vytvoří továrna Unit of Work. Úložiště jde přepnout i za běhu, uživatel se ale nejdřív musí přihlásit do nového úložiště.
+  \item SQL dotazy jsou parametrizované.
+  \item Při úpravě zákazníka se kontroluje sloupec updatedAt, při uzavření nebo znovuotevření opravy její původní stav. Když se hodnota mezitím změnila, změna se neuloží.
+  \item Oprávnění se kontrolují v oknech i ve službách.
+  \item Typy zařízení a uživatelé mají číselné klíče, které přiděluje databáze. Ostatní tabulky mají klíče typu GUID, které generuje aplikace.
+  \item Hesla se ukládají jako prostý text.
+\end{itemize}
+
+\end{document}

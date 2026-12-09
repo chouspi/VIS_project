@@ -1,0 +1,15 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+start
+repeat
+  :Uživatel zadá jméno a heslo;
+  :Systém ověří údaje;
+repeat while (Údaje jsou správné?) is (ne) not (ano)
+:Systém otevře přehled oprav;
+if (Je uživatel administrátor?) then (ano)
+  :Zobrazí se i správa zákazníků a zařízení;
+else (ne)
+endif
+stop
+@enduml

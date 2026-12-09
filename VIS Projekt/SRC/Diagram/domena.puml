@@ -1,0 +1,58 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+
+class Zakaznik {
+  jmeno
+  email
+  telefon
+  ulice
+  mesto
+}
+class Projekt {
+  nazev
+  misto
+  zacatek
+  konec
+}
+class TypZarizeni {
+  nazev
+  vyrobce
+  model
+  zarukaMesice
+  aktivni
+}
+class Zarizeni {
+  serioveCislo
+  datumInstalace
+}
+class Oprava {
+  cisloZakazky
+  popisZavady
+  datumPrijmu
+  datumVydeje
+  uzavrena
+}
+class Prace {
+  popis
+  hodiny
+  cena
+  datum
+}
+class Uzivatel {
+  login
+  heslo
+  krestniJmeno
+  prijmeni
+  admin
+}
+
+Zakaznik "1" -- "0..*" Projekt
+Projekt "1" -- "0..*" Zarizeni
+TypZarizeni "1" -- "0..*" Zarizeni
+Zarizeni "1" -- "0..*" Oprava
+Oprava "1" -- "0..*" Prace
+@enduml

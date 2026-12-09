@@ -1,0 +1,14 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+start
+:Technik zvolí, že chce založit opravu;
+repeat
+  :Vybere zařízení;
+  :Vyplní číslo zakázky, popis závady a datum příjmu;
+  :Systém zkontroluje údaje;
+repeat while (Je vše vyplněné a zakázka není duplicitní?) is (ne) not (ano)
+:Systém uloží opravu jako otevřenou;
+:Oprava se zobrazí v přehledu;
+stop
+@enduml

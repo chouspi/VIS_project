@@ -1,0 +1,66 @@
+// Servisni evidence - VisDb
+
+Table Users {
+  id int [pk, increment]
+  username nvarchar(50) [not null, unique]
+  password nvarchar(100) [not null]
+  firstName nvarchar(50) [not null]
+  lastName nvarchar(50) [not null]
+  isAdmin bit [not null, default: 0]
+}
+
+Table Customers {
+  uuid uniqueidentifier [pk]
+  name nvarchar(100) [not null]
+  email varchar(255)
+  phone varchar(20)
+  street nvarchar(100)
+  town nvarchar(50)
+  updatedAt datetime2 [not null]
+}
+
+Table Projects {
+  uuid uniqueidentifier [pk]
+  customerUuid uniqueidentifier [not null, ref: > Customers.uuid]
+  name nvarchar(50) [not null]
+  place nvarchar(100)
+  startDate date [not null]
+  endDate date
+}
+
+Table DeviceTypes {
+  id int [pk, increment]
+  name nvarchar(50) [not null]
+  manufacturer nvarchar(50) [not null]
+  model varchar(30)
+  warrantyMonths int [not null, default: 24]
+  isActive bit [not null, default: 1]
+}
+
+Table Devices {
+  uuid uniqueidentifier [pk]
+  deviceTypeId int [not null, ref: > DeviceTypes.id]
+  projectUuid uniqueidentifier [not null, ref: > Projects.uuid]
+  serialNumber varchar(50) [not null]
+  installedAt date [not null]
+  updatedAt datetime2 [not null]
+}
+
+Table Repairs {
+  uuid uniqueidentifier [pk]
+  deviceUuid uniqueidentifier [not null, ref: > Devices.uuid]
+  workOrder varchar(20) [not null, unique]
+  fault nvarchar(500)
+  inDate date [not null]
+  outDate date
+  isClosed bit [not null, default: 0]
+}
+
+Table RepairWorks {
+  uuid uniqueidentifier [pk]
+  repairUuid uniqueidentifier [not null, ref: > Repairs.uuid]
+  description nvarchar(200) [not null]
+  hours decimal(5,2) [not null]
+  price decimal(10,2) [not null]
+  doneAt date [not null]
+}
