@@ -118,7 +118,7 @@ Aktér: administrátor
 \begin{enumerate}
   \item Administrátor otevře záložku se zákazníky.
   \item Přidá nového zákazníka nebo upraví existujícího (jméno, e-mail, telefon, adresa).
-  \item Systém zkontroluje, že je vyplněné jméno a e-mail má správný tvar, a změnu uloží.
+  \item Systém zkontroluje, že je vyplněné jméno a že vyplněný e-mail má správný tvar, a změnu uloží.
 \end{enumerate}
 Když zákazníka mezitím upravil někdo jiný, systém změnu neuloží a upozorní, že je potřeba seznam obnovit.
 
@@ -187,7 +187,7 @@ Jde o první verzi modelu.
   \item Aplikace je rozdělená do vrstev: okna, služby, DAO a připojení k úložišti. Okna pracují s daty jen přes služby.
   \item Logika oken je v code-behind. Pro zobrazení dat v tabulkách používáme pomocné třídy, třeba RepairRow.
   \item Služby kontrolují vstupy i oprávnění a rozhodují, co poběží v transakci.
-  \item K datům se přistupuje přes rozhraní DAO, každé má dvě implementace, pro SQL a pro JSON. Služba podle typu úložiště vytvoří správné DAO.
+  \item K datům se přistupuje přes rozhraní DAO, každé má dvě implementace, pro SQL a pro JSON. Správné DAO podle typu úložiště vytváří DaoFactory.
   \item Připojení k úložišti spravuje Unit of Work. Když operace mění víc tabulek najednou (třeba smazání zařízení i s opravami a jejich pracemi), proběhne v jedné transakci. Když se transakce nepotvrdí, změny se zahodí.
   \item U JSON se v transakci zapisuje až po potvrzení. Data se uloží do dočasného souboru, který pak nahradí původní. Přístup k souboru z více míst najednou hlídá mutex.
   \item Výchozí úložiště je nastavené v .env a podle zvoleného úložiště vytvoří továrna Unit of Work. Úložiště jde přepnout i za běhu, uživatel se ale nejdřív musí přihlásit do nového úložiště.
@@ -204,21 +204,21 @@ Jde o první verzi modelu.
 \subsection{Logické vrstvy}
 Aplikace má podobné vrstvy jako stará verze. Okna volají služby a ty přistupují k datům přes DAO.
 \begin{itemize}
-  \item Prezentační vrstva - okna a záložky ve WPF. Logika je v code-behind. K oknům patří pomocné třídy pro zobrazení (např. RepairRow, DeviceRow) a společné styly.
-  \item Služby - třeba RepairsService nebo CustomersService. Kontrolují vstupy a oprávnění, řídí transakce a podle úložiště vytvářejí SQL nebo JSON DAO.
-  \item DAO - rozhraní pro přístup k datům, každé má implementaci pro SQL i pro JSON. U oprav převádějí data mappery, jeden je v DAO a další ve službách a v prezentaci.
+  \item Prezentační vrstva - okna a záložky ve WPF. Logika je v code-behind. K oknům patří pomocná třída RepairRow s mapperem RepairRowMapper, formátování dat a společné styly.
+  \item Služby - třeba RepairsService nebo CustomersService. Kontrolují vstupy a oprávnění, řídí transakce a DAO si berou z DaoFactory.
+  \item DAO - rozhraní pro přístup k datům, každé má implementaci pro SQL i pro JSON. DAO pracují přímo s modely, bez zvláštních datových tříd. DaoFactory podle typu Unit of Work vybere SQL nebo JSON implementaci.
   \item Připojení - továrna vytváří Unit of Work pro SQL nebo JSON. Tady se také načítá nastavení ze souboru .env.
 \end{itemize}
 
 Modely (zákazník, zařízení, oprava a další) nejsou samostatná vrstva, jsou to společné třídy, které používají okna, pomocné třídy, služby i DAO.
 
-Služby dostanou továrnu v konstruktoru, jen přihlašovací služba používá společnou továrnu přímo. Pro operaci si služba vezme Unit of Work a ten předá DAO v konstruktoru. Okna načítají a ukládají data přes služby. Na nastavení připojení sahá aplikace při spuštění a hlavní okno, když se po přihlášení přepíná úložiště.
+Všechny služby dostanou továrnu na Unit of Work v konstruktoru. Pro operaci si služba vezme Unit of Work, předá ho do DaoFactory a ta vytvoří DAO. Okna načítají a ukládají data přes služby. Na nastavení připojení sahá aplikace při spuštění a hlavní okno, když se po přihlášení přepíná úložiště.
 
 \subsection{Fyzické rozložení}
 \begin{itemize}
   \item Všechny vrstvy běží v jednom programu na počítači s Windows.
   \item SQL Server běží jako samostatný program, kde přesně, určuje připojovací řetězec v .env. V ukázkovém nastavení je to lokální instance SQL Express a aplikace se k ní přihlašuje účtem Windows.
-  \item Cesta k souboru JSON je v .env, výchozí je data.json vedle aplikace. Když soubor chybí, začne se s prázdným úložištěm.
+  \item Cesta k souboru JSON je v .env, výchozí je data.json vedle aplikace. K aplikaci patří data.json s ukázkovými daty a účty a při sestavení se zkopíruje vedle aplikace. Když soubor chybí, začne se s prázdným úložištěm.
   \item Soubor .env se při sestavení kopíruje do stejné složky jako aplikace. Když v projektu chybí, použije se místo něj .env.example.
 \end{itemize}
 

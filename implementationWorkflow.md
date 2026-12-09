@@ -5,7 +5,7 @@ Platí pro každou část, kterou uživatel zadá k implementaci.
 - **Neon** (provider `antigravity`, model `gemini-4-neon`) píše kód a dělá všechny opravy.
   Spouští se přes `delegate_task`.
 - **Claude** (hlavní session) řídí celý postup, zadává práci Neonu a dělá jedno ze dvou review.
-- **GPT** (provider `codex`, model `gpt-6.2-astra`) dělá druhé review přes `delegate_task`.
+- **GPT** (provider `codex`, model `gpt-6-luna`) dělá druhé review přes `delegate_task`.
 
 Revieweři kód jen čtou a nic neupravují.
 

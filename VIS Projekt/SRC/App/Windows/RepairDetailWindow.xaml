@@ -1,0 +1,126 @@
+<Window x:Class="ServisniEvidence.Windows.RepairDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Detail opravy" Width="640" SizeToContent="Height" MaxHeight="740" MinWidth="540"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource AppWindow}">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource Danger}" TextWrapping="Wrap"
+                       Margin="0,0,0,10" Visibility="Collapsed" />
+
+            <StackPanel x:Name="OutDateInputPanel" Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="Datum výdeje (DD.MM.RRRR):" VerticalAlignment="Center"
+                           Foreground="{StaticResource Muted}" FontWeight="SemiBold" Margin="0,0,10,0" />
+                <TextBox x:Name="OutDateBox" Width="130" MaxLength="10" />
+            </StackPanel>
+
+            <DockPanel LastChildFill="False">
+                <Button x:Name="StatusButton" DockPanel.Dock="Left" Style="{StaticResource PrimaryButton}"
+                        Click="ChangeStatus_Click" />
+                <Button DockPanel.Dock="Right" Content="Zavřít" IsCancel="True" />
+            </DockPanel>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock x:Name="HeadingText" Style="{StaticResource Heading}" Margin="0,0,0,14" />
+
+                <Border Style="{StaticResource Panel}" Padding="16" Margin="0,0,0,12">
+                    <StackPanel Grid.IsSharedSizeScope="True">
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailLabel" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Zařízení" Style="{StaticResource Label}" Margin="0" />
+                            <TextBlock x:Name="DeviceText" Grid.Column="2" TextWrapping="Wrap" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailLabel" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Zákazník" Style="{StaticResource Label}" Margin="0" />
+                            <TextBlock x:Name="CustomerText" Grid.Column="2" TextWrapping="Wrap" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailLabel" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Projekt" Style="{StaticResource Label}" Margin="0" />
+                            <TextBlock x:Name="ProjectText" Grid.Column="2" TextWrapping="Wrap" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailLabel" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Popis závady" Style="{StaticResource Label}" Margin="0" />
+                            <TextBlock x:Name="FaultText" Grid.Column="2" TextWrapping="Wrap" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailLabel" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Příjem" Style="{StaticResource Label}" Margin="0" />
+                            <TextBlock x:Name="InDateText" Grid.Column="2" />
+                        </Grid>
+
+                        <Grid x:Name="OutDateInfoRow" Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailLabel" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Výdej" Style="{StaticResource Label}" Margin="0" />
+                            <TextBlock x:Name="OutDateText" Grid.Column="2" />
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailLabel" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Stav" Style="{StaticResource Label}" Margin="0" />
+                            <TextBlock x:Name="StatusText" Grid.Column="2" FontWeight="SemiBold" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Panel}" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Práce" Style="{StaticResource SectionTitle}" Margin="0,0,0,10" />
+
+                        <DataGrid x:Name="WorksGrid" MaxHeight="200"
+                                  IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Popis" Width="*" Binding="{Binding Description}" />
+                                <DataGridTextColumn Header="Hodiny" Width="80" Binding="{Binding Hours}" />
+                                <DataGridTextColumn Header="Cena" Width="90" Binding="{Binding Price}" />
+                                <DataGridTextColumn Header="Datum" Width="105" Binding="{Binding DoneAt, StringFormat=dd.MM.yyyy}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock x:Name="EmptyWorksText" Text="Zatím nejsou zapsány žádné práce."
+                                   Foreground="{StaticResource Muted}" Margin="0,8,0,0" Visibility="Collapsed" />
+
+                        <Button x:Name="AddWorkButton" Content="Přidat práci" HorizontalAlignment="Left"
+                                Margin="0,12,0,0" Click="AddWork_Click" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

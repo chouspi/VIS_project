@@ -1,0 +1,47 @@
+<UserControl x:Class="ServisniEvidence.Views.DevicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource Panel}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12">
+                    <Button x:Name="AddButton" Content="Přidat zařízení"
+                            Style="{StaticResource PrimaryButton}" IsEnabled="False"
+                            Click="Add_Click" Margin="0,0,8,0" />
+                    <Button x:Name="DeleteButton" Content="Smazat"
+                            Foreground="{StaticResource Danger}" IsEnabled="False"
+                            Click="Delete_Click" ToolTipService.ShowOnDisabled="True" />
+                </StackPanel>
+
+                <DataGrid x:Name="DevicesGrid" Grid.Row="1" Margin="1,0,1,8"
+                          IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                          SelectionChanged="DevicesGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Sériové číslo" Width="1.1*" Binding="{Binding Device.SerialNumber}" />
+                        <DataGridTextColumn Header="Typ" Width="1.1*" Binding="{Binding TypeName}" />
+                        <DataGridTextColumn Header="Projekt" Width="1.2*" Binding="{Binding Project.Name}" />
+                        <DataGridTextColumn Header="Zákazník" Width="1.2*" Binding="{Binding Customer.Name}" />
+                        <DataGridTextColumn Header="Instalace" Width="105" Binding="{Binding Device.InstalledAt, StringFormat=dd.MM.yyyy}" />
+                        <DataGridTextColumn Header="Opravy" Width="80" Binding="{Binding RepairCount}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock x:Name="EmptyText" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                           Foreground="{StaticResource Muted}" IsHitTestVisible="False" Visibility="Collapsed" />
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="Feedback" Grid.Row="1" Margin="2,8,2,0"
+                   Foreground="{StaticResource Muted}" TextWrapping="Wrap" Visibility="Collapsed" />
+    </Grid>
+</UserControl>

@@ -2,7 +2,7 @@
 
 Aplikace eviduje opravy zařízení, která jsou nainstalovaná u zákazníků v rámci projektů.
 Databáze má šest tabulek pro evidenci a k nim samostatnou tabulku `Users` pro přihlášení.
-Diagram je v `databaze.pdf`, skript pro vytvoření v `create_mssql.sql` (SQL Server).
+Diagram je v `databaze.pdf`, skript pro vytvoření v `create_mssql.sql` (SQL Server) a ukázková data v `seed_mssql.sql`.
 
 ## Tabulky
 

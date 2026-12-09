@@ -34,4 +34,5 @@ Obsah:
 - `databaze.md` - popis tabulek databáze
 - `databaze.pdf` - diagram databáze z dbdiagram.io (zdroj `SRC/Diagram/databaze.dbml`)
 - `create_mssql.sql` - create skript pro SQL Server vygenerovaný z `databaze.dbml`
+- `seed_mssql.sql` - ukázková data pro SQL Server (stejná jako `SRC/App/data.json` pro JSON úložiště)
 - `Analyza_KRA0745.pdf` - analýza: vize, funkční specifikace (případy užití, use case diagram, diagramy aktivit), technická specifikace (model domény, podklady, technologie, postupy), architektura systému (vrstvy, fyzické rozložení, diagram komponent) a návrh uživatelského rozhraní (wireframy v PlantUML Salt v `SRC/Diagram/ui/`, bez komentářů). Zdroj `SRC/Latex/Analyza_KRA0745.tex`, diagramy v PlantUML v `SRC/Diagram/*.puml`. Nové části analýzy se přidávají na konec tohoto souboru.

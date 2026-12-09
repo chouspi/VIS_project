@@ -1,0 +1,62 @@
+<UserControl x:Class="ServisniEvidence.Views.RepairsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource Panel}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="12">
+                    <Button x:Name="AddButton" DockPanel.Dock="Right" Content="Nová oprava"
+                            Style="{StaticResource PrimaryButton}" Click="Add_Click" Margin="8,0,0,0" />
+                    <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Obnovit"
+                            Click="Refresh_Click" Margin="8,0,0,0" />
+                    <ComboBox x:Name="StatusFilter" DockPanel.Dock="Right" Width="120" SelectedIndex="0"
+                              Margin="6,0,0,0" SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="Všechny" />
+                        <ComboBoxItem Content="Otevřené" />
+                        <ComboBoxItem Content="Uzavřené" />
+                    </ComboBox>
+                    <TextBlock DockPanel.Dock="Right" Text="Stav:" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    <TextBlock DockPanel.Dock="Left" Text="Hledat:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="SearchBox" TextChanged="Filter_Changed" />
+                </DockPanel>
+
+                <DataGrid x:Name="RepairsGrid" Grid.Row="1" Margin="1,0,1,8"
+                          IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <EventSetter Event="MouseDoubleClick" Handler="RepairsGrid_MouseDoubleClick" />
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Zakázka" Width="1.1*" Binding="{Binding WorkOrder}" />
+                        <DataGridTextColumn Header="Zařízení" Width="1.2*" Binding="{Binding Device}" />
+                        <DataGridTextColumn Header="Zákazník" Width="1.4*" Binding="{Binding Customer}" />
+                        <DataGridTextColumn Header="Příjem" Width="105" Binding="{Binding InDateText}" SortMemberPath="InDate" />
+                        <DataGridTextColumn Header="Výdej" Width="105" Binding="{Binding OutDateText}" SortMemberPath="OutDate" />
+                        <DataGridTextColumn Header="Stav" Width="105" Binding="{Binding StatusText}" SortMemberPath="StatusText" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel x:Name="EmptyState" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                            IsHitTestVisible="False" Visibility="Collapsed">
+                    <TextBlock x:Name="EmptyHeading" FontSize="17" FontWeight="SemiBold" TextAlignment="Center" />
+                    <TextBlock x:Name="EmptyDescription" Margin="0,4,0,0" Foreground="{StaticResource Muted}"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxWidth="440" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="Feedback" Grid.Row="1" Margin="2,8,2,0"
+                   Foreground="{StaticResource Muted}" TextWrapping="Wrap" Visibility="Collapsed" />
+    </Grid>
+</UserControl>

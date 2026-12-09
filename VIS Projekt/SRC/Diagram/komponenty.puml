@@ -8,6 +8,7 @@ node "Počítač uživatele (Windows)" {
     [Okna (WPF)] as UI
     [Pomocné třídy pro zobrazení] as PRES
     [Služby] as SVC
+    [DaoFactory] as DF
     [Modely] as MOD
     [Rozhraní DAO] as DAOI
     [SQL DAO] as SQLDAO
@@ -26,8 +27,10 @@ UI --> SVC
 UI --> CFG
 UI ..> MOD
 SVC --> DAOI
-SVC --> SQLDAO : vytváří
-SVC --> JSONDAO : vytváří
+SVC --> DF
+DF --> SQLDAO : vytváří
+DF --> JSONDAO : vytváří
+DF --> UOW
 PRES ..> MOD
 SVC --> UOW
 SVC ..> MOD

@@ -1,0 +1,232 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin",
+      "firstName": "Admin",
+      "lastName": "Systém",
+      "isAdmin": true
+    },
+    {
+      "id": 2,
+      "username": "user",
+      "password": "user",
+      "firstName": "Jan",
+      "lastName": "Technik",
+      "isAdmin": false
+    }
+  ],
+  "customers": [
+    {
+      "uuid": "10000000-0000-0000-0000-000000000001",
+      "name": "Novák s.r.o.",
+      "email": "novak@novak-servis.cz",
+      "phone": "+420 602 111 222",
+      "street": "Dlouhá 12",
+      "town": "Praha",
+      "updatedAt": "2026-10-08T00:00:00"
+    },
+    {
+      "uuid": "10000000-0000-0000-0000-000000000002",
+      "name": "Svoboda servis s.r.o.",
+      "email": "info@svoboda-servis.cz",
+      "phone": "+420 603 222 333",
+      "street": "Krátká 5",
+      "town": "Brno",
+      "updatedAt": "2026-10-08T00:00:00"
+    },
+    {
+      "uuid": "10000000-0000-0000-0000-000000000003",
+      "name": "Kovář automatizace a.s.",
+      "email": "servis@kovar-auto.cz",
+      "phone": "+420 604 333 444",
+      "street": "Nádražní 48",
+      "town": "Ostrava",
+      "updatedAt": "2026-10-08T00:00:00"
+    }
+  ],
+  "projects": [
+    {
+      "uuid": "20000000-0000-0000-0000-000000000001",
+      "customerUuid": "10000000-0000-0000-0000-000000000001",
+      "name": "Linka Praha",
+      "place": "Praha - Hostivař",
+      "startDate": "2025-01-01T00:00:00",
+      "endDate": null
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000002",
+      "customerUuid": "10000000-0000-0000-0000-000000000002",
+      "name": "Provoz Brno",
+      "place": "Brno - Slatina",
+      "startDate": "2025-02-15T00:00:00",
+      "endDate": null
+    },
+    {
+      "uuid": "20000000-0000-0000-0000-000000000003",
+      "customerUuid": "10000000-0000-0000-0000-000000000003",
+      "name": "Hala Ostrava",
+      "place": "Ostrava - Vítkovice",
+      "startDate": "2025-03-01T00:00:00",
+      "endDate": "2026-12-31T00:00:00"
+    }
+  ],
+  "deviceTypes": [
+    {
+      "id": 1,
+      "name": "Servomotor",
+      "manufacturer": "Siemens",
+      "model": "1FK7060",
+      "warrantyMonths": 24,
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "name": "Servopohon",
+      "manufacturer": "Bosch Rexroth",
+      "model": "HCS01",
+      "warrantyMonths": 36,
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "name": "Frekvenční měnič",
+      "manufacturer": "ABB",
+      "model": "ACS550",
+      "warrantyMonths": 24,
+      "isActive": false
+    }
+  ],
+  "devices": [
+    {
+      "uuid": "30000000-0000-0000-0000-000000000001",
+      "deviceTypeId": 1,
+      "projectUuid": "20000000-0000-0000-0000-000000000001",
+      "serialNumber": "SM-24018",
+      "installedAt": "2025-01-15T00:00:00",
+      "updatedAt": "2026-10-08T00:00:00"
+    },
+    {
+      "uuid": "30000000-0000-0000-0000-000000000002",
+      "deviceTypeId": 2,
+      "projectUuid": "20000000-0000-0000-0000-000000000001",
+      "serialNumber": "SP-24107",
+      "installedAt": "2025-02-10T00:00:00",
+      "updatedAt": "2026-10-08T00:00:00"
+    },
+    {
+      "uuid": "30000000-0000-0000-0000-000000000003",
+      "deviceTypeId": 1,
+      "projectUuid": "20000000-0000-0000-0000-000000000002",
+      "serialNumber": "SM-25032",
+      "installedAt": "2025-03-05T00:00:00",
+      "updatedAt": "2026-10-08T00:00:00"
+    },
+    {
+      "uuid": "30000000-0000-0000-0000-000000000004",
+      "deviceTypeId": 2,
+      "projectUuid": "20000000-0000-0000-0000-000000000002",
+      "serialNumber": "SP-25089",
+      "installedAt": "2025-04-12T00:00:00",
+      "updatedAt": "2026-10-08T00:00:00"
+    },
+    {
+      "uuid": "30000000-0000-0000-0000-000000000005",
+      "deviceTypeId": 3,
+      "projectUuid": "20000000-0000-0000-0000-000000000003",
+      "serialNumber": "FM-24005",
+      "installedAt": "2025-03-20T00:00:00",
+      "updatedAt": "2026-10-08T00:00:00"
+    }
+  ],
+  "repairs": [
+    {
+      "uuid": "40000000-0000-0000-0000-000000000001",
+      "deviceUuid": "30000000-0000-0000-0000-000000000001",
+      "workOrder": "OPR-26-001",
+      "fault": "Vadný snímač polohy a hlučné ložisko",
+      "inDate": "2026-10-01T00:00:00",
+      "outDate": null,
+      "isClosed": false
+    },
+    {
+      "uuid": "40000000-0000-0000-0000-000000000002",
+      "deviceUuid": "30000000-0000-0000-0000-000000000002",
+      "workOrder": "OPR-26-002",
+      "fault": "Přehřívání výkonového modulu",
+      "inDate": "2026-10-02T00:00:00",
+      "outDate": "2026-10-05T00:00:00",
+      "isClosed": true
+    },
+    {
+      "uuid": "40000000-0000-0000-0000-000000000003",
+      "deviceUuid": "30000000-0000-0000-0000-000000000003",
+      "workOrder": "OPR-26-003",
+      "fault": "Přerušený napájecí kabel motoru",
+      "inDate": "2026-10-03T00:00:00",
+      "outDate": null,
+      "isClosed": false
+    },
+    {
+      "uuid": "40000000-0000-0000-0000-000000000004",
+      "deviceUuid": "30000000-0000-0000-0000-000000000001",
+      "workOrder": "OPR-26-004",
+      "fault": "Seřízení brzdy po pravidelné údržbě",
+      "inDate": "2026-10-04T00:00:00",
+      "outDate": "2026-10-07T00:00:00",
+      "isClosed": true
+    },
+    {
+      "uuid": "40000000-0000-0000-0000-000000000005",
+      "deviceUuid": "30000000-0000-0000-0000-000000000005",
+      "workOrder": "OPR-26-005",
+      "fault": "Chyba komunikace na sběrnici",
+      "inDate": "2026-10-06T00:00:00",
+      "outDate": null,
+      "isClosed": false
+    }
+  ],
+  "repairWorks": [
+    {
+      "uuid": "50000000-0000-0000-0000-000000000001",
+      "repairUuid": "40000000-0000-0000-0000-000000000001",
+      "description": "Diagnostika motoru a demontáž ložiska",
+      "hours": 1.50,
+      "price": 1800.00,
+      "doneAt": "2026-10-02T00:00:00"
+    },
+    {
+      "uuid": "50000000-0000-0000-0000-000000000002",
+      "repairUuid": "40000000-0000-0000-0000-000000000002",
+      "description": "Výměna výkonového modulu",
+      "hours": 2.50,
+      "price": 6500.00,
+      "doneAt": "2026-10-03T00:00:00"
+    },
+    {
+      "uuid": "50000000-0000-0000-0000-000000000003",
+      "repairUuid": "40000000-0000-0000-0000-000000000002",
+      "description": "Zátěžová zkouška a měření teploty",
+      "hours": 1.00,
+      "price": 1200.00,
+      "doneAt": "2026-10-04T00:00:00"
+    },
+    {
+      "uuid": "50000000-0000-0000-0000-000000000004",
+      "repairUuid": "40000000-0000-0000-0000-000000000004",
+      "description": "Seřízení a test elektromagnetické brzdy",
+      "hours": 2.00,
+      "price": 2400.00,
+      "doneAt": "2026-10-06T00:00:00"
+    },
+    {
+      "uuid": "50000000-0000-0000-0000-000000000005",
+      "repairUuid": "40000000-0000-0000-0000-000000000005",
+      "description": "Kontrola komunikační karty a konektorů",
+      "hours": 1.25,
+      "price": 1500.00,
+      "doneAt": "2026-10-07T00:00:00"
+    }
+  ]
+}
