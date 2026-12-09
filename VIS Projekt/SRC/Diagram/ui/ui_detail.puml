@@ -1,0 +1,25 @@
+@startsalt
+{+
+  <b>Detail opravy OPR-001
+  .
+  {
+    Zařízení     | SN-123
+    Zákazník     | Novák s.r.o.
+    Projekt      | Opravy Praha
+    Popis závady | Hlučné ložisko
+    Příjem       | 01.10.2026
+    Stav         | Otevřená
+  }
+  ==
+  <b>Práce
+  {#
+    Popis | Hodiny | Cena | Datum
+    Výměna ložiska | 2 | 1500 | 02.10.2026
+    . | . | . | .
+  }
+  [Přidat práci]
+  ==
+  { Datum výdeje | "            " }
+  { [Uzavřít opravu] | [Zavřít] }
+}
+@endsalt

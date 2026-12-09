@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Znovu otevřít opravu
+  .
+  Oprava se znovu otevře a datum výdeje se smaže.
+  .
+  { [Ano] | [Ne] }
+}
+@endsalt

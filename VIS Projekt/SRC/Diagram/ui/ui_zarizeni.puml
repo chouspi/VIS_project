@@ -1,0 +1,13 @@
+@startsalt
+{+
+  {/ Opravy | <b>Zařízení | Zákazníci }
+  { Úložiště: | ^SQL Server^ }
+  ==
+  { [Přidat zařízení] | [Smazat] }
+  {#
+    Sériové číslo | Typ | Projekt | Zákazník | Instalace | Opravy
+    SN-123 | Servomotor | Opravy Praha | Novák s.r.o. | 01.01.2026 | 2
+    . | . | . | . | . | .
+  }
+}
+@endsalt

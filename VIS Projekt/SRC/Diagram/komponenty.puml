@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+left to right direction
+
+node "Počítač uživatele (Windows)" {
+  package "Aplikace" {
+    [Okna (WPF)] as UI
+    [Pomocné třídy pro zobrazení] as PRES
+    [Služby] as SVC
+    [Modely] as MOD
+    [Rozhraní DAO] as DAOI
+    [SQL DAO] as SQLDAO
+    [JSON DAO] as JSONDAO
+    [Unit of Work a továrna] as UOW
+    [Nastavení připojení] as CFG
+  }
+  file "data.json" as JSON
+  file ".env" as ENV
+}
+
+database "SQL Server\n(lokálně nebo na serveru)" as DB
+
+UI --> PRES
+UI --> SVC
+UI --> CFG
+UI ..> MOD
+SVC --> DAOI
+SVC --> SQLDAO : vytváří
+SVC --> JSONDAO : vytváří
+PRES ..> MOD
+SVC --> UOW
+SVC ..> MOD
+DAOI ..> MOD
+SQLDAO ..|> DAOI
+JSONDAO ..|> DAOI
+SQLDAO --> UOW
+JSONDAO --> UOW
+UOW --> CFG
+CFG --> ENV
+UOW --> DB : Microsoft.Data.SqlClient
+UOW --> JSON : System.Text.Json
+@enduml

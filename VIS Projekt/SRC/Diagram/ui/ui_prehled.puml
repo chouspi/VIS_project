@@ -1,0 +1,14 @@
+@startsalt
+{+
+  {/ <b>Opravy | Zařízení | Zákazníci }
+  { Úložiště: | ^SQL Server^ }
+  ==
+  { Hledat: | "                    " | Stav: | ^Všechny^ | [Obnovit] | [Nová oprava] }
+  {#
+    Zakázka | Zařízení | Zákazník | Příjem | Výdej | Stav
+    OPR-001 | SN-123 | Novák s.r.o. | 01.10.2026 | . | Otevřená
+    OPR-002 | SN-456 | Svoboda | 02.10.2026 | 05.10.2026 | Uzavřená
+    . | . | . | . | . | .
+  }
+}
+@endsalt

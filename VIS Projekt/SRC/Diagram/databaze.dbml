@@ -44,6 +44,10 @@ Table Devices {
   serialNumber varchar(50) [not null]
   installedAt date [not null]
   updatedAt datetime2 [not null]
+
+  indexes {
+    (deviceTypeId, serialNumber) [unique]
+  }
 }
 
 Table Repairs {
@@ -58,9 +62,11 @@ Table Repairs {
 
 Table RepairWorks {
   uuid uniqueidentifier [pk]
-  repairUuid uniqueidentifier [not null, ref: > Repairs.uuid]
+  repairUuid uniqueidentifier [not null]
   description nvarchar(200) [not null]
   hours decimal(5,2) [not null]
   price decimal(10,2) [not null]
   doneAt date [not null]
 }
+
+Ref: RepairWorks.repairUuid > Repairs.uuid [delete: cascade]

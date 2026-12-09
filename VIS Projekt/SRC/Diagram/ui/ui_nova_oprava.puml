@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Nová oprava
+  .
+  Zařízení       | ^SN-123^
+  Zákazník       | Novák s.r.o.
+  Projekt        | Opravy Praha
+  Číslo zakázky  | "            "
+  Popis závady   | "                    "
+  Datum příjmu   | "01.10.2026  "
+  .
+  [Uložit] | [Zrušit]
+}
+@endsalt

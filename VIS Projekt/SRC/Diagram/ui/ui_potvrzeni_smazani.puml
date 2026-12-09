@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Smazat zařízení
+  .
+  Smazat zařízení SN-123 včetně jeho 2 oprav?
+  .
+  { [Smazat] | [Zrušit] }
+}
+@endsalt

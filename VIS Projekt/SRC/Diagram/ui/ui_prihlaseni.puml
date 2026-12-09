@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Přihlášení
+  .
+  Uživatelské jméno | "            "
+  Heslo             | "****        "
+  .
+  [Přihlásit]
+}
+@endsalt

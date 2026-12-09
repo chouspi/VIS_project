@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: SQL Server
--- Generated at: 2026-12-09T19:22:47.231Z
+-- Generated at: 2026-12-09T20:27:08.465Z
 
 CREATE TABLE [Users] (
   [id] int PRIMARY KEY IDENTITY(1, 1),
@@ -74,6 +74,9 @@ CREATE TABLE [RepairWorks] (
 )
 GO
 
+CREATE UNIQUE INDEX [Devices_index_0] ON [Devices] ("deviceTypeId", "serialNumber")
+GO
+
 ALTER TABLE [Projects] ADD FOREIGN KEY ([customerUuid]) REFERENCES [Customers] ([uuid])
 GO
 
@@ -86,5 +89,5 @@ GO
 ALTER TABLE [Repairs] ADD FOREIGN KEY ([deviceUuid]) REFERENCES [Devices] ([uuid])
 GO
 
-ALTER TABLE [RepairWorks] ADD FOREIGN KEY ([repairUuid]) REFERENCES [Repairs] ([uuid])
+ALTER TABLE [RepairWorks] ADD FOREIGN KEY ([repairUuid]) REFERENCES [Repairs] ([uuid]) ON DELETE CASCADE
 GO

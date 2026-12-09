@@ -1,5 +1,12 @@
 # AGENTS.md
 
+## Zásadní pravidlo: jen raw SQL
+
+Všechny dotazy do databáze se píšou jako čisté SQL (raw SQL) přes `Microsoft.Data.SqlClient`
+(`SqlCommand` s parametry). Žádný Entity Framework, Dapper, LINQ to SQL ani jiné ORM nebo
+generátor dotazů. Toto pravidlo nemá výjimky a platí pro veškerý kód i pro všechny agenty,
+kteří kód píšou nebo kontrolují.
+
 ## Starý projekt
 
 Původní WPF aplikace (C#, .NET 9, SQL Server a JSON úložiště) je přesunutá do `../old_project`
@@ -27,4 +34,4 @@ Obsah:
 - `databaze.md` - popis tabulek databáze
 - `databaze.pdf` - diagram databáze z dbdiagram.io (zdroj `SRC/Diagram/databaze.dbml`)
 - `create_mssql.sql` - create skript pro SQL Server vygenerovaný z `databaze.dbml`
-- `Analyza_KRA0745.pdf` - analýza: vize, funkční specifikace (případy užití, use case diagram, diagramy aktivit) a technická specifikace (model domény, podklady, technologie, postupy). Zdroj `SRC/Latex/Analyza_KRA0745.tex`, diagramy v PlantUML v `SRC/Diagram/*.puml`. Nové části analýzy se přidávají na konec tohoto souboru.
+- `Analyza_KRA0745.pdf` - analýza: vize, funkční specifikace (případy užití, use case diagram, diagramy aktivit), technická specifikace (model domény, podklady, technologie, postupy), architektura systému (vrstvy, fyzické rozložení, diagram komponent) a návrh uživatelského rozhraní (wireframy v PlantUML Salt v `SRC/Diagram/ui/`, bez komentářů). Zdroj `SRC/Latex/Analyza_KRA0745.tex`, diagramy v PlantUML v `SRC/Diagram/*.puml`. Nové části analýzy se přidávají na konec tohoto souboru.

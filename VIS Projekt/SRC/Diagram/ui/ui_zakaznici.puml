@@ -1,0 +1,13 @@
+@startsalt
+{+
+  {/ Opravy | Zařízení | <b>Zákazníci }
+  { Úložiště: | ^SQL Server^ }
+  ==
+  { [Přidat zákazníka] | [Upravit] | [Obnovit] }
+  {#
+    Jméno | E-mail | Telefon | Město
+    Novák s.r.o. | novak@example.com | 123 456 789 | Praha
+    . | . | . | .
+  }
+}
+@endsalt

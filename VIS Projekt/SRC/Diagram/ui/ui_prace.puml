@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Přidat práci
+  .
+  Popis  | "                    "
+  Hodiny | "      "
+  Cena   | "      "
+  Datum  | "02.10.2026  "
+  .
+  [Uložit] | [Zrušit]
+}
+@endsalt

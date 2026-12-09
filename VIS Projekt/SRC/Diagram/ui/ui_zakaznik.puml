@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Zákazník
+  .
+  Jméno   | "                    "
+  E-mail  | "                    "
+  Telefon | "            "
+  Ulice   | "                    "
+  Město   | "            "
+  .
+  [Uložit] | [Zrušit]
+}
+@endsalt

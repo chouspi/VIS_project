@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Přidat zařízení
+  .
+  Typ             | ^Vyberte typ^
+  Projekt         | ^Vyberte projekt^
+  Sériové číslo   | "            "
+  Datum instalace | "            "
+  .
+  [Uložit] | [Zrušit]
+}
+@endsalt

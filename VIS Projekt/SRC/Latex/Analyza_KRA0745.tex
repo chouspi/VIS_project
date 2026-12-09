@@ -198,4 +198,98 @@ Jde o první verzi modelu.
   \item Hesla se ukládají jako prostý text.
 \end{itemize}
 
+\newpage
+\section{Architektura systému}
+
+\subsection{Logické vrstvy}
+Aplikace má podobné vrstvy jako stará verze. Okna volají služby a ty přistupují k datům přes DAO.
+\begin{itemize}
+  \item Prezentační vrstva - okna a záložky ve WPF. Logika je v code-behind. K oknům patří pomocné třídy pro zobrazení (např. RepairRow, DeviceRow) a společné styly.
+  \item Služby - třeba RepairsService nebo CustomersService. Kontrolují vstupy a oprávnění, řídí transakce a podle úložiště vytvářejí SQL nebo JSON DAO.
+  \item DAO - rozhraní pro přístup k datům, každé má implementaci pro SQL i pro JSON. U oprav převádějí data mappery, jeden je v DAO a další ve službách a v prezentaci.
+  \item Připojení - továrna vytváří Unit of Work pro SQL nebo JSON. Tady se také načítá nastavení ze souboru .env.
+\end{itemize}
+
+Modely (zákazník, zařízení, oprava a další) nejsou samostatná vrstva, jsou to společné třídy, které používají okna, pomocné třídy, služby i DAO.
+
+Služby dostanou továrnu v konstruktoru, jen přihlašovací služba používá společnou továrnu přímo. Pro operaci si služba vezme Unit of Work a ten předá DAO v konstruktoru. Okna načítají a ukládají data přes služby. Na nastavení připojení sahá aplikace při spuštění a hlavní okno, když se po přihlášení přepíná úložiště.
+
+\subsection{Fyzické rozložení}
+\begin{itemize}
+  \item Všechny vrstvy běží v jednom programu na počítači s Windows.
+  \item SQL Server běží jako samostatný program, kde přesně, určuje připojovací řetězec v .env. V ukázkovém nastavení je to lokální instance SQL Express a aplikace se k ní přihlašuje účtem Windows.
+  \item Cesta k souboru JSON je v .env, výchozí je data.json vedle aplikace. Když soubor chybí, začne se s prázdným úložištěm.
+  \item Soubor .env se při sestavení kopíruje do stejné složky jako aplikace. Když v projektu chybí, použije se místo něj .env.example.
+\end{itemize}
+
+\subsection{Diagram komponent}
+\begin{center}
+\includegraphics[width=\textwidth]{../Diagram/komponenty.png}
+\end{center}
+
+Plná šipka ukazuje, kterou komponentu nebo soubor daná část používá. Čárkované šipky s trojúhelníkem znamenají, že SQL DAO a JSON DAO implementují rozhraní DAO. Ostatní čárkované šipky vedou k modelům.
+
+\newpage
+\section{Návrh uživatelského rozhraní}
+
+\subsection{Přihlášení}
+\begin{center}
+\includegraphics[width=0.45\textwidth]{../Diagram/ui/ui_prihlaseni.png}
+\end{center}
+
+\subsection{Přehled oprav}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{../Diagram/ui/ui_prehled.png}
+\end{center}
+
+\subsection{Nová oprava}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{../Diagram/ui/ui_nova_oprava.png}
+\end{center}
+
+\subsection{Detail otevřené opravy}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{../Diagram/ui/ui_detail.png}
+\end{center}
+
+\subsection{Detail uzavřené opravy}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{../Diagram/ui/ui_detail_uzavrena.png}
+\end{center}
+
+\subsection{Potvrzení znovuotevření}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{../Diagram/ui/ui_potvrzeni_otevreni.png}
+\end{center}
+
+\subsection{Přidání práce}
+\begin{center}
+\includegraphics[width=0.45\textwidth]{../Diagram/ui/ui_prace.png}
+\end{center}
+
+\subsection{Zařízení}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{../Diagram/ui/ui_zarizeni.png}
+\end{center}
+
+\subsection{Potvrzení smazání zařízení}
+\begin{center}
+\includegraphics[width=0.55\textwidth]{../Diagram/ui/ui_potvrzeni_smazani.png}
+\end{center}
+
+\subsection{Přidání zařízení}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{../Diagram/ui/ui_nove_zarizeni.png}
+\end{center}
+
+\subsection{Zákazníci}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{../Diagram/ui/ui_zakaznici.png}
+\end{center}
+
+\subsection{Zákazník}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{../Diagram/ui/ui_zakaznik.png}
+\end{center}
+
 \end{document}

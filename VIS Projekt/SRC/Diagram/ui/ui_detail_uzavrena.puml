@@ -1,0 +1,23 @@
+@startsalt
+{+
+  <b>Detail opravy OPR-002
+  .
+  {
+    Zařízení     | SN-456
+    Zákazník     | Svoboda
+    Projekt      | Servis Brno
+    Popis závady | Nejde zapnout
+    Příjem       | 02.10.2026
+    Výdej        | 05.10.2026
+    Stav         | Uzavřená
+  }
+  ==
+  <b>Práce
+  {#
+    Popis | Hodiny | Cena | Datum
+    Kontrola | 1 | 500 | 03.10.2026
+  }
+  ==
+  { [Znovu otevřít] | [Zavřít] }
+}
+@endsalt
