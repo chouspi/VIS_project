@@ -1,5 +1,5 @@
 param(
-    [string]$DataDir = "D:\mssql-data",
+    [string]$VolumeName = "vis-mssql-data",
     [string]$ContainerName = "vis-mssql",
     [string]$Password = "VisPassword123!",
     [int]$Port = 1433,
@@ -26,19 +26,16 @@ if ($LASTEXITCODE -ne 0) {
     throw "Docker nebezi. Spust nejdriv Docker Desktop (a pripadne nastav Disk image location na D:)."
 }
 
-# Vytvori datovou slozku na D:
-New-Item -ItemType Directory -Path $DataDir -Force | Out-Null
-
-# Spusti nebo zalozi kontejner s SQL Serverem
+# Spusti nebo zalozi kontejner s SQL Serverem (named volume kvuli NTFS na Windows)
 $existing = docker ps -a --filter "name=^/$ContainerName$" --format "{{.Status}}"
 if ([string]::IsNullOrWhiteSpace($existing)) {
-    Write-Host "Spoustim novy kontejner $ContainerName (data v $DataDir)..."
+    Write-Host "Spoustim novy kontejner $ContainerName (volume $VolumeName)..."
     docker run -d --name $ContainerName `
         -e "ACCEPT_EULA=Y" `
         -e "MSSQL_SA_PASSWORD=$Password" `
         -e "MSSQL_PID=Express" `
         -p "${Port}:1433" `
-        -v "${DataDir}:/var/opt/mssql" `
+        -v "${VolumeName}:/var/opt/mssql" `
         mcr.microsoft.com/mssql/server:2022-latest | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Nepodarilo se spustit kontejner $ContainerName." }
 }
@@ -75,6 +72,8 @@ for ($i = 0; $i -lt 30; $i++) {
 }
 $ErrorActionPreference = $prevPref
 if (-not $ready) {
+    Write-Host "Posledni logy kontejneru ${ContainerName}:"
+    docker logs --tail 25 $ContainerName
     throw "SQL Server v kontejneru $ContainerName nenabehl v casovem limitu."
 }
 
@@ -121,7 +120,7 @@ if (Test-Path $appBinDir) {
 
 Write-Host ""
 Write-Host "Hotovo."
-Write-Host "  Kontejner: $ContainerName (data: $DataDir)"
+Write-Host "  Kontejner: $ContainerName (volume: $VolumeName)"
 Write-Host "  Databaze:  localhost,$Port / $Database (sa)"
 Write-Host "  Konfig:    $envPath"
 Write-Host "  Ucty:      admin/admin, user/user"
