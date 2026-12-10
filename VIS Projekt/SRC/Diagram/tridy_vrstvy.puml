@@ -1,0 +1,121 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+top to bottom direction
+
+package "Prezentační vrstva (WPF)" {
+  class App {
+    +CurrentUser : User
+  }
+  class LoginWindow
+  class MainWindow {
+    -Storage_Changed()
+  }
+  class "Záložky\n(RepairsView, DevicesView,\nCustomersView)" as Views
+  class "Dialogy\n(NewRepairWindow, RepairDetailWindow,\nAddWorkWindow, AddDeviceWindow,\nCustomerEditorWindow)" as Dialogs
+  class RepairRowMapper {
+    +ToRow(details) : RepairRow
+  }
+  class RepairRow
+}
+
+package "Aplikační vrstva (Služby)" {
+  class "Services\n(AuthenticationService, RepairsService,\nDevicesService, CustomersService)" as Services {
+    +Authenticate(storage, user, pass) : User
+    +GetOverview()
+    +ReceiveRepair(repair) : Guid
+    +AddWork(repairUuid, work)
+    +ChangeStatus(...)
+    +AddDevice(...) : Guid
+    +DeleteDeviceWithRepairs(uuid, user)
+    +Save(customer, user) : Guid
+    +AddProject(customerUuid, name, user) : Guid
+  }
+}
+
+package "Datová vrstva (DAO)" {
+  class DaoFactory {
+    +CreateRepairDao() : IRepairDao
+    +CreateDeviceDao() : IDeviceDao
+    +CreateCustomerDao() : ICustomerDao
+    +CreateProjectDao() : IProjectDao
+    +CreateUserDao() : IUserDao
+  }
+  interface "Rozhraní DAO\n(IRepairDao, IRepairWorkDao,\nIDeviceDao, IDeviceTypeDao,\nICustomerDao, IProjectDao, IUserDao)" as DaoInterfaces
+  class "SQL DAO\n(RepairSqlDao, DeviceSqlDao,\nCustomerSqlDao, ProjectSqlDao,\nUserSqlDao, ...)" as SqlDaos
+  class "JSON DAO\n(RepairJsonDao, DeviceJsonDao,\nCustomerJsonDao, ProjectJsonDao,\nUserJsonDao, ...)" as JsonDaos
+}
+
+package "Vrstva připojení (Connections)" {
+  class GlobalConnection {
+    +Config : ConnectionConfig
+    +Factory : UnitOfWorkFactory
+    +Configure(type)
+  }
+  class ConnectionConfig {
+    +Type : ConnectionType
+    +SqlConnectionString : string
+    +JsonFilePath : string
+  }
+  interface IUnitOfWorkFactory {
+    +Create() : IUnitOfWork
+  }
+  class UnitOfWorkFactory
+  interface IUnitOfWork {
+    +BeginTransaction()
+    +Commit()
+    +Dispose()
+  }
+  class SqlUnitOfWork {
+    +Connection : SqlConnection
+    +Transaction : SqlTransaction
+  }
+  class JsonUnitOfWork {
+    +Document : JsonObject
+    +Save()
+  }
+}
+
+package "Společné modely (Models)" {
+  class "Modely\n(User, Customer, Project, DeviceType,\nDevice, Repair, RepairWork,\nRepairDetails, DeviceOverview)" as Models
+}
+
+App --> LoginWindow
+App --> MainWindow
+MainWindow --> Views
+MainWindow --> LoginWindow
+Views --> Dialogs
+Views --> RepairRowMapper
+RepairRowMapper ..> RepairRow
+
+LoginWindow --> Services
+Views --> Services
+Dialogs --> Services
+
+Services --> DaoFactory : vytváří
+Services --> IUnitOfWorkFactory
+Services ..> Models
+
+DaoFactory --> IUnitOfWork
+DaoFactory ..> DaoInterfaces
+DaoFactory ..> SqlDaos : vytváří
+DaoFactory ..> JsonDaos : vytváří
+SqlDaos ..|> DaoInterfaces
+JsonDaos ..|> DaoInterfaces
+SqlDaos --> SqlUnitOfWork
+JsonDaos --> JsonUnitOfWork
+DaoInterfaces ..> Models
+
+GlobalConnection --> ConnectionConfig
+GlobalConnection --> UnitOfWorkFactory
+UnitOfWorkFactory ..|> IUnitOfWorkFactory
+UnitOfWorkFactory --> ConnectionConfig
+UnitOfWorkFactory ..> SqlUnitOfWork : vytváří
+UnitOfWorkFactory ..> JsonUnitOfWork : vytváří
+SqlUnitOfWork ..|> IUnitOfWork
+JsonUnitOfWork ..|> IUnitOfWork
+@enduml

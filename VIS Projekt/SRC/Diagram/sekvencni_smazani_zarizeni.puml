@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam responseMessageBelowArrow true
+
+actor "Administrátor" as Admin
+participant "DevicesView" as View
+participant "DevicesService" as Service
+participant "IUnitOfWorkFactory" as UowFactory
+participant "IUnitOfWork" as Uow
+participant "DaoFactory" as DaoFactory
+participant "IRepairDao" as RepairDao
+participant "IDeviceDao" as DeviceDao
+participant "MainWindow" as MainWindow
+participant "RepairsView" as RepairsView
+
+Admin -> View : Klikne na Smazat
+View -> Admin : Potvrzovací dialog (Ano / Ne)
+
+alt Uživatel potvrdí Ano
+  View -> Service : DeleteDeviceWithRepairs(uuid, user)
+  Service -> Service : RequireAdmin(user)
+
+  Service -> UowFactory : Create()
+  UowFactory --> Service : unitOfWork
+
+  Service -> Uow : BeginTransaction()
+  Service -> DaoFactory : new DaoFactory(unitOfWork)
+  Service -> DaoFactory : CreateRepairDao()
+  DaoFactory --> Service : repairDao
+  Service -> DaoFactory : CreateDeviceDao()
+  DaoFactory --> Service : deviceDao
+
+  Service -> RepairDao : DeleteByDeviceId(uuid)
+  Service -> DeviceDao : DeleteById(uuid)
+
+  alt Bez chyby
+    Service -> Uow : Commit()
+    Service -> Uow : Dispose()
+    Service --> View : hotovo
+    View -> View : LoadDevices()
+    View -> MainWindow : DeviceDeleted
+    MainWindow -> RepairsView : LoadRepairs()
+  else Chyba při operaci
+    Service -> Uow : Dispose() (rollback SQL / JSON nezapíše)
+    Service --> View : výjimka
+    View -> Admin : Zobrazí chybu (MessageBox)
+  end
+else Uživatel zvolí Ne
+  View --> Admin : Akce zrušena
+end
+@enduml

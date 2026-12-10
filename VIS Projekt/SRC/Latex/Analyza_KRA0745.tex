@@ -47,7 +47,7 @@ Mít jednu aplikaci, kde budou zákazníci, jejich projekty, zařízení a oprav
 
 \subsection{Diagram případů užití}
 \begin{center}
-\includegraphics[width=0.6\textwidth]{../Diagram/usecase.png}
+\includegraphics[width=0.8\textwidth]{../Diagram/usecase.png}
 \end{center}
 
 \subsection{Popis případů užití}
@@ -214,6 +214,17 @@ Modely (zákazník, zařízení, oprava a další) nejsou samostatná vrstva, js
 
 Všechny služby dostanou továrnu na Unit of Work v konstruktoru. Pro operaci si služba vezme Unit of Work, předá ho do DaoFactory a ta vytvoří DAO. Okna načítají a ukládají data přes služby. Na nastavení připojení sahá aplikace při spuštění a hlavní okno, když se po přihlášení přepíná úložiště.
 
+\subsection{Použité návrhové vzory}
+\begin{itemize}
+  \item DAO (Data Access Object) - rozhraní pro přístup k datům (IRepairDao, IDeviceDao, ICustomerDao a další), každé má samostatnou implementaci pro SQL Server a pro JSON.
+  \item Unit of Work - rozhraní IUnitOfWork (SqlUnitOfWork, JsonUnitOfWork) sdružuje připojení nebo práci se souborem a řídí transakci v rámci jedné operace.
+  \item Factory (Továrna) - UnitOfWorkFactory vytváří Unit of Work podle zvoleného úložiště a DaoFactory podle typu Unit of Work vrací odpovídající SQL nebo JSON implementaci DAO.
+  \item Service Layer (Vrstva služeb) - třídy RepairsService, DevicesService, CustomersService a AuthenticationService oddělují aplikační logiku, kontroly vstupů, oprávnění a transakce od uživatelského rozhraní.
+  \item Dependency Injection (přes konstruktor) - služby dostávají IUnitOfWorkFactory v konstruktoru a nejsou přímo navázané na konkrétní úložiště.
+  \item Mapper a přenosové objekty - RepairRowMapper převádí RepairDetails na RepairRow pro tabulku přehledu oprav; přehledové modely RepairDetails a DeviceOverview nesou složená data pro zobrazení.
+  \item Optimistic Lock (Optimistické zamykání) - kontrola updatedAt při úpravě zákazníka a původního stavu isClosed při změně stavu opravy brání přepsání souběžné změny.
+\end{itemize}
+
 \subsection{Fyzické rozložení}
 \begin{itemize}
   \item Všechny vrstvy běží v jednom programu na počítači s Windows.
@@ -228,6 +239,20 @@ Všechny služby dostanou továrnu na Unit of Work v konstruktoru. Pro operaci s
 \end{center}
 
 Plná šipka ukazuje, kterou komponentu nebo soubor daná část používá. Čárkované šipky s trojúhelníkem znamenají, že SQL DAO a JSON DAO implementují rozhraní DAO. Ostatní čárkované šipky vedou k modelům.
+
+\subsection{Třídní diagram vrstev}
+\begin{center}
+\includegraphics[width=\textwidth]{../Diagram/tridy_vrstvy.png}
+\end{center}
+
+Diagram ukazuje hlavní třídy a rozhraní rozdělené do jednotlivých vrstev aplikace. Pro přehlednost jsou okna, dialogy, služby, DAO rozhraní, jejich SQL a JSON implementace a modely seskupené a u tříd jsou uvedené jen vybrané vlastnosti a metody.
+
+\subsection{Sekvenční diagram}
+\begin{center}
+\includegraphics[width=\textwidth]{../Diagram/sekvencni_smazani_zarizeni.png}
+\end{center}
+
+Sekvenční diagram zachycuje průchod všemi vrstvami při odstranění zařízení včetně jeho oprav. Po potvrzení v uživatelském rozhraní služba ověří oprávnění administrátora, otevře transakci přes Unit of Work a přes DaoFactory smaže opravy i samotné zařízení. Při chybě se v SQL transakce vrátí zpět při uvolnění Unit of Work a v JSON se změny nezapíšou do souboru. Po úspěšném smazání se obnoví seznam zařízení a hlavní okno po události DeviceDeleted znovu načte přehled oprav.
 
 \newpage
 \section{Návrh uživatelského rozhraní}
