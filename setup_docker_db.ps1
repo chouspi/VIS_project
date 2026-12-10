@@ -54,7 +54,9 @@ else {
 # Najde sqlcmd uvnitr kontejneru
 $sqlcmdPath = "/opt/mssql-tools18/bin/sqlcmd"
 $sqlcmdExtra = @("-C")
-docker exec $ContainerName test -x $sqlcmdPath
+$prevPref = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+docker exec $ContainerName test -x $sqlcmdPath *> $null
 if ($LASTEXITCODE -ne 0) {
     $sqlcmdPath = "/opt/mssql-tools/bin/sqlcmd"
     $sqlcmdExtra = @()
@@ -64,13 +66,14 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Cekam na nabehnuti SQL Serveru..."
 $ready = $false
 for ($i = 0; $i -lt 30; $i++) {
-    docker exec $ContainerName $sqlcmdPath -S localhost -U sa -P $Password @sqlcmdExtra -Q "SELECT 1" *> $null
+    docker exec $ContainerName $sqlcmdPath -S localhost -U sa -P $Password -l 3 @sqlcmdExtra -Q "SELECT 1" *> $null
     if ($LASTEXITCODE -eq 0) {
         $ready = $true
         break
     }
     Start-Sleep -Seconds 2
 }
+$ErrorActionPreference = $prevPref
 if (-not $ready) {
     throw "SQL Server v kontejneru $ContainerName nenabehl v casovem limitu."
 }
